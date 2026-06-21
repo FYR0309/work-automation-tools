@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($excel = New-Object -ComObject Excel.Application; $excel.Visible = $false; Write-Host \"Excel COM OK\"; $excel.Quit\\(\\))",
+      "PowerShell(python -c \"import matplotlib; print\\('matplotlib version:', matplotlib.__version__\\)\" 2>&1)",
+      "PowerShell(where python 2>&1; python --version 2>&1)",
+      "mcp__ide__executeCode"
+    ]
+  }
+}

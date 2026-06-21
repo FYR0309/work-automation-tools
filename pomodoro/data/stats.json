@@ -1,0 +1,31 @@
+{
+  "daily": {
+    "2026-06-14": {
+      "pomodoros": 3,
+      "focus_minutes": 75
+    }
+  },
+  "records": [
+    {
+      "date": "2026-06-14",
+      "task_id": 1,
+      "task_name": "看书",
+      "duration_min": 25,
+      "completed_at": "2026-06-14T10:20:30.972388"
+    },
+    {
+      "date": "2026-06-14",
+      "task_id": 1,
+      "task_name": "看书",
+      "duration_min": 25,
+      "completed_at": "2026-06-14T10:20:35.686837"
+    },
+    {
+      "date": "2026-06-14",
+      "task_id": 1,
+      "task_name": "看书",
+      "duration_min": 25,
+      "completed_at": "2026-06-14T10:20:39.732993"
+    }
+  ]
+}

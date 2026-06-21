@@ -1,0 +1,48 @@
+# 敏感信息 — 绝对不能提交
+.env
+*.key
+*secret*
+*password*
+
+# 豆包用户级配置（含 API Key）
+~/.doubao/
+
+# 临时文件
+/tmp/
+*.tmp
+*.log
+
+# 大文件/数据目录 — 不同步到 Git
+同步文件/
+lessons/
+*.png
+*.jpg
+*.pdf
+*.zip
+*.rar
+*.mp4
+*.mov
+*.exe
+*.apk.*
+*.ppt
+*.pptx
+*.docx
+*.lrmx
+*.dwl
+*.dwl2
+*.bak
+landscape*.html
+landscape*.png
+textbook_content.txt
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
