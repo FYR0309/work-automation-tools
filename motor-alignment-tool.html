@@ -507,6 +507,8 @@ body {
     <!-- 计算结果 -->
     <div id="results-panel" class="results-panel" style="display:none;">
       <h3>📊 计算结果</h3>
+      <div id="results-placeholder" style="color:var(--text-secondary);font-size:0.9rem;text-align:center;padding:12px;">请先填写上方的打表数据和尺寸参数（D、L₁、L₂）</div>
+      <div id="results-body" style="display:none;">
       <div class="result-row">
         <span class="result-label">前脚垫片</span>
         <span class="result-value" id="result-front-shim">--</span>
@@ -532,6 +534,7 @@ body {
       <button class="btn btn-primary" id="btn-export" style="margin-top:12px;width:100%;display:none;">
         📥 导出 Excel
       </button>
+      </div><!-- /results-body -->
     </div>
   </div>
 
@@ -809,11 +812,29 @@ function updateResults() {
 
   var panel = document.getElementById('results-panel');
   var exportBtn = document.getElementById('btn-export');
+  var body = document.getElementById('results-body');
+  var placeholder = document.getElementById('results-placeholder');
 
-  // 必须参数校验
+  // 检查原始输入是否有值（避免 parseFloat('')=NaN→0 的误判）
+  function hasValue(id) {
+    return document.getElementById(id).value.trim() !== '';
+  }
+  var anyInput = hasValue('r-up') || hasValue('r-down') || hasValue('r-left') || hasValue('r-right') ||
+                 hasValue('a-up') || hasValue('a-down') || hasValue('a-left') || hasValue('a-right') ||
+                 hasValue('diameter') || hasValue('l1') || hasValue('l2');
+
   if (!diameter || !l1 || !l2 || diameter <= 0 || l1 <= 0 || l2 <= 0) {
-    panel.style.display = 'none';
-    exportBtn.style.display = 'none';
+    if (anyInput) {
+      // 有输入但关键参数不全 → 显示面板并提示
+      panel.style.display = 'block';
+      body.style.display = 'none';
+      placeholder.style.display = 'block';
+      placeholder.textContent = '请填写联轴器直径 D、表到前脚距离 L₁、前后脚距离 L₂';
+      exportBtn.style.display = 'none';
+    } else {
+      // 完全没填 → 隐藏
+      panel.style.display = 'none';
+    }
     return;
   }
 
@@ -825,6 +846,8 @@ function updateResults() {
   });
 
   panel.style.display = 'block';
+  body.style.display = 'block';
+  placeholder.style.display = 'none';
   exportBtn.style.display = 'block';
 
   // 前脚垫片
