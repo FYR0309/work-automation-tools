@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电机校正计算器</title>
+<style>
+:root {
+  --primary: #1a73e8;
+  --primary-light: #e8f0fe;
+  --danger: #d93025;
+  --warning: #f9ab00;
+  --warning-bg: #fef7e0;
+  --success: #188038;
+  --border: #dadce0;
+  --bg: #f8f9fa;
+  --card-bg: #ffffff;
+  --text: #202124;
+  --text-secondary: #5f6368;
+  --radius: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 20px 0 12px;
+}
+.header h1 { font-size: 1.5rem; font-weight: 700; }
+.header .subtitle { font-size: 0.85rem; color: var(--text-secondary); }
+
+/* Tabs */
+.tabs {
+  display: flex;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 16px;
+  gap: 0;
+}
+.tab-btn {
+  flex: 1;
+  padding: 10px 8px;
+  border: none;
+  background: transparent;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s;
+}
+.tab-btn.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* Tab panels */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+
+.card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Form grid */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.form-group input, .form-group select {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.form-group input:focus, .form-group select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-light);
+}
+
+.form-group .unit {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* Dial gauge visual */
+.dial-visual {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.dial-group {
+  text-align: center;
+}
+
+.dial-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+}
+
+.dial-input {
+  width: 64px;
+  padding: 6px;
+  text-align: center;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.dial-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-light);
+}
+
+.dial-hint {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  width: 20px;
+  display: inline-block;
+  text-align: center;
+}
+
+/* Direction toggle */
+.direction-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.toggle-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  display: inline-block;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: #ccc;
+  border-radius: 24px;
+  transition: 0.3s;
+}
+
+.toggle-slider::before {
+  content: "";
+  position: absolute;
+  height: 18px; width: 18px;
+  left: 3px; bottom: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background: var(--primary);
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translateX(20px);
+}
+
+/* Results */
+.results-panel {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--primary);
+}
+
+.results-panel h3 {
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.result-row:last-child { border-bottom: none; }
+
+.result-label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.result-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.result-value.add { color: var(--danger); }
+.result-value.remove { color: var(--success); }
+.result-value.ok { color: var(--text-secondary); }
+
+/* Calc steps */
+.calc-steps {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.calc-steps summary {
+  font-size: 0.85rem;
+  color: var(--primary);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.calc-steps .steps-content {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  font-family: "Courier New", "Consolas", monospace;
+  background: #f8f9fa;
+  padding: 12px;
+  border-radius: 6px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+/* Warning banner */
+.warning {
+  background: var(--warning-bg);
+  border-left: 3px solid var(--warning);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+
+/* Gap query */
+.gap-result {
+  margin-top: 12px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.gap-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+
+.gap-table th, .gap-table td {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.gap-table th {
+  background: var(--primary-light);
+  font-weight: 600;
+}
+
+.gap-table .highlight {
+  background: #e6f4ea;
+  font-weight: 700;
+}
+
+/* Buttons */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover { opacity: 0.9; }
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn-outline:hover { background: var(--bg); }
+
+/* Guide tab styles */
+.guide-content {
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.guide-content pre {
+  background: #f8f9fa;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+.guide-content ul {
+  padding-left: 20px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .dial-visual { flex-direction: column; gap: 16px; align-items: center; }
+  .container { padding: 8px; }
+  .header h1 { font-size: 1.3rem; }
+  .tab-btn { font-size: 0.8rem; padding: 10px 4px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🔧 电机校正计算器</h1>
+    <p class="subtitle">三点法 · 实时计算 · 国标间隙查询</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="calc">打表计算</button>
+    <button class="tab-btn" data-tab="gap">间隙查询</button>
+    <button class="tab-btn" data-tab="guide">使用说明</button>
+  </div>
+
+  <!-- ===== 标签页1: 打表计算 ===== -->
+  <div class="tab-panel active" id="tab-calc">
+
+    <!-- 方向约定切换 -->
+    <div class="direction-toggle">
+      <span>表架设方向：</span>
+      <label class="toggle-switch">
+        <input type="checkbox" id="directionToggle" checked>
+        <span class="toggle-slider"></span>
+      </label>
+      <span id="directionLabel">标准方向</span>
+    </div>
+
+    <!-- 第1步：打表数据 -->
+    <div class="card">
+      <div class="card-title">📐 第1步：打表数据（单位：丝）</div>
+      <div class="dial-visual">
+        <!-- 径向 -->
+        <div class="dial-group">
+          <div class="dial-label">径向（外圆跳动）</div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+            <div style="display:flex;align-items:center;gap:4px;">
+              <span class="dial-hint"></span>
+              <input type="number" id="r-up" class="dial-input" placeholder="上" step="0.5">
+              <span class="dial-hint">上</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:4px;">
+              <input type="number" id="r-left" class="dial-input" placeholder="左" step="0.5">
+              <span class="dial-hint">左</span>
+              <span class="dial-hint"></span>
+              <span class="dial-hint">右</span>
+              <input type="number" id="r-right" class="dial-input" placeholder="右" step="0.5">
+            </div>
+            <div style="display:flex;align-items:center;gap:4px;">
+              <span class="dial-hint"></span>
+              <input type="number" id="r-down" class="dial-input" placeholder="下" step="0.5">
+              <span class="dial-hint">下</span>
+            </div>
+          </div>
+        </div>
+        <!-- 轴向 -->
+        <div class="dial-group">
+          <div class="dial-label">轴向（端面跳动）</div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+            <div style="display:flex;align-items:center;gap:4px;">
+              <span class="dial-hint"></span>
+              <input type="number" id="a-up" class="dial-input" placeholder="上" step="0.5">
+              <span class="dial-hint">上</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:4px;">
+              <input type="number" id="a-left" class="dial-input" placeholder="左" step="0.5">
+              <span class="dial-hint">左</span>
+              <span class="dial-hint"></span>
+              <span class="dial-hint">右</span>
+              <input type="number" id="a-right" class="dial-input" placeholder="右" step="0.5">
+            </div>
+            <div style="display:flex;align-items:center;gap:4px;">
+              <span class="dial-hint"></span>
+              <input type="number" id="a-down" class="dial-input" placeholder="下" step="0.5">
+              <span class="dial-hint">下</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第2步：尺寸参数 -->
+    <div class="card">
+      <div class="card-title">📏 第2步：尺寸参数（单位：mm）</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>联轴器直径 D</label>
+          <input type="number" id="diameter" placeholder="如 250" step="1" min="1">
+          <span class="unit">轴向表测点所在圆的直径</span>
+        </div>
+        <div class="form-group">
+          <label>联轴器类型</label>
+          <select id="coupling-type">
+            <option value="elastic-pin">弹性柱销联轴器</option>
+            <option value="elastic-sleeve">弹性套柱销联轴器</option>
+            <option value="gear">齿式（齿轮）联轴器</option>
+            <option value="slider">十字滑块联轴器</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>表到前脚距离 L₁</label>
+          <input type="number" id="l1" placeholder="如 300" step="1" min="1">
+          <span class="unit">联轴器端面 → 前脚螺栓中心</span>
+        </div>
+        <div class="form-group">
+          <label>前脚到后脚距离 L₂</label>
+          <input type="number" id="l2" placeholder="如 400" step="1" min="1">
+          <span class="unit">前后脚螺栓中心距</span>
+        </div>
+      </div>
+      <!-- 间隙自动提示 -->
+      <div id="gap-hint" style="margin-top:8px;font-size:0.82rem;color:var(--text-secondary);display:none;"></div>
+      <!-- 实际间隙输入（可选） -->
+      <div class="form-group" style="margin-top:8px;">
+        <label>实际端面间隙（可选）</label>
+        <input type="number" id="actual-gap" placeholder="留空则不校验" step="0.01" min="0">
+        <span class="unit">填了会和国标对比，不达标会警告</span>
+      </div>
+      <div id="gap-warning" style="display:none;"></div>
+    </div>
+
+    <!-- 计算结果 -->
+    <div id="results-panel" class="results-panel" style="display:none;">
+      <h3>📊 计算结果</h3>
+      <div class="result-row">
+        <span class="result-label">前脚垫片</span>
+        <span class="result-value" id="result-front-shim">--</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">后脚垫片</span>
+        <span class="result-value" id="result-rear-shim">--</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">前脚水平移动</span>
+        <span class="result-value" id="result-front-hori">--</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">后脚水平移动</span>
+        <span class="result-value" id="result-rear-hori">--</span>
+      </div>
+
+      <details class="calc-steps" id="calc-steps-details">
+        <summary>📝 展开计算过程</summary>
+        <div class="steps-content" id="steps-content"></div>
+      </details>
+
+      <button class="btn btn-primary" id="btn-export" style="margin-top:12px;width:100%;display:none;">
+        📥 导出 Excel
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== 标签页2: 间隙查询 ===== -->
+  <div class="tab-panel" id="tab-gap">
+    <div class="card">
+      <div class="card-title">🔍 快速查询</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>联轴器类型</label>
+          <select id="gap-query-type">
+            <option value="elastic-pin">弹性柱销联轴器</option>
+            <option value="elastic-sleeve">弹性套柱销联轴器</option>
+            <option value="gear">齿式（齿轮）联轴器</option>
+            <option value="slider">十字滑块联轴器</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>联轴器外径（mm）</label>
+          <input type="number" id="gap-query-diameter" placeholder="如 250" step="1" min="1">
+        </div>
+      </div>
+      <div id="gap-query-result" class="gap-result" style="display:none;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 完整间隙标准表（HGJ203-83 / GB 50231）</div>
+      <div id="gap-tables-container"></div>
+    </div>
+  </div>
+
+  <!-- ===== 标签页3: 使用说明 ===== -->
+  <div class="tab-panel" id="tab-guide">
+    <div class="card">
+      <div class="card-title">📖 三点法校正原理</div>
+      <div class="guide-content">
+        <p><b>测量示意图：</b></p>
+        <pre>
+        联轴器端面
+            ↓
+    ╔══════╦══════════════════════╗
+    ║ 联轴器 ║      电      机        ║
+    ║ ← D →║                      ║
+    ╚══════╩══════════════════════╝
+           ↑                      ↑
+         前脚                   后脚
+           ←── L₁ ──→←── L₂ ──→</pre>
+
+        <p style="margin-top:12px;"><b>核心公式：</b></p>
+        <p>利用<b>相似三角形</b>原理，将联轴器端面的张口偏差，按距离比例放大到前后地脚：</p>
+        <p>前脚垫片 = (径向偏差 + 轴向张口 × L₁ / D) / 100</p>
+        <p>后脚垫片 = (径向偏差 + 轴向张口 × (L₁+L₂) / D) / 100</p>
+        <p style="color:var(--text-secondary);">注：公式结果单位从"丝"转为"mm"（除以 100）</p>
+
+        <p style="margin-top:12px;"><b>⚠️ 注意事项：</b></p>
+        <ul>
+          <li>端面间隙不得小于设备实际轴向窜动量</li>
+          <li>每组地脚垫片不超过 3 片，过多会影响刚性</li>
+          <li>垫片应使用钢质或铜质，不得使用纸垫或橡胶垫</li>
+          <li>校正完成后紧固螺栓，再次复测确认数据</li>
+          <li>水平方向用顶丝或千斤顶调整，不需垫片</li>
+        </ul>
+
+        <p style="margin-top:12px;"><b>方向约定：</b></p>
+        <p>默认约定：R↓ > R↑ = 电机偏高，A↓ > A↑ = 下张口。</p>
+        <p>如果您的表架设方式不同导致结果符号反了，切换"翻转方向"开关即可。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== 联轴器间隙标准数据（HGJ203-83 / GB 50231） =====
+const COUPLING_STANDARDS = {
+  'elastic-pin': {
+    name: '弹性柱销联轴器',
+    ranges: [
+      { min: 90,  max: 160, gap: 1 },
+      { min: 195, max: 220, gap: 2.5 },
+      { min: 280, max: 320, gap: 4 },
+      { min: 360, max: 410, gap: 5 },
+      { min: 480, max: 630, gap: 6 }
+    ]
+  },
+  'elastic-sleeve': {
+    name: '弹性套柱销联轴器',
+    ranges: [
+      { min: 70,  max: 106, gap: 3 },
+      { min: 130, max: 190, gap: 4 },
+      { min: 224, max: 400, gap: 5 },
+      { min: 475, max: 600, gap: 6 }
+    ]
+  },
+  'gear': {
+    name: '齿式（齿轮）联轴器',
+    ranges: [
+      { min: 170, max: 250, gap: 2.5 },
+      { min: 290, max: 430, gap: 5 }
+    ]
+  },
+  'slider': {
+    name: '十字滑块联轴器',
+    ranges: [
+      { min: 0,   max: 190, gap: '0.5～0.8' },
+      { min: 191, max: 9999, gap: '1～1.5' }
+    ]
+  }
+};
+
+// ===== 标签页切换 =====
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ===== 间隙查询引擎 =====
+
+/**
+ * 根据联轴器类型和外径查询推荐间隙
+ * @param {string} type - 联轴器类型 key
+ * @param {number} diameter - 联轴器外径 (mm)
+ * @returns {{ gap: string|number, range: string }|null}
+ */
+function queryGap(type, diameter) {
+  var standard = COUPLING_STANDARDS[type];
+  if (!standard || !diameter) return null;
+  for (var i = 0; i < standard.ranges.length; i++) {
+    var r = standard.ranges[i];
+    if (diameter >= r.min && diameter <= r.max) {
+      var rangeText = r.min === 0 ? '≤' + r.max + 'mm' :
+                      r.max === 9999 ? '>' + r.min + 'mm' :
+                      r.min + '～' + r.max + 'mm';
+      return { gap: r.gap, range: rangeText };
+    }
+  }
+  return { gap: '无数据', range: '超出标准范围' };
+}
+
+/** 更新打表计算页的间隙自动提示 */
+function updateGapHint() {
+  var type = document.getElementById('coupling-type').value;
+  var diameter = parseFloat(document.getElementById('diameter').value);
+  var hintEl = document.getElementById('gap-hint');
+  var warningEl = document.getElementById('gap-warning');
+
+  if (!diameter || diameter <= 0) {
+    hintEl.style.display = 'none';
+    warningEl.style.display = 'none';
+    return;
+  }
+
+  var result = queryGap(type, diameter);
+  var typeName = COUPLING_STANDARDS[type].name;
+
+  if (result && result.gap !== '无数据') {
+    hintEl.style.display = 'block';
+    hintEl.innerHTML = '💡 <b>' + typeName + '</b>，外径 ' + diameter + 'mm（' + result.range + '），推荐端面间隙 ≥ <b>' + result.gap + 'mm</b>';
+  } else {
+    hintEl.style.display = 'block';
+    hintEl.innerHTML = '⚠️ 外径 ' + diameter + 'mm 不在 ' + typeName + ' 标准范围内，请确认联轴器类型';
+  }
+
+  // 实际间隙警告
+  var actualGap = parseFloat(document.getElementById('actual-gap').value);
+  if (!isNaN(actualGap) && actualGap >= 0 && result && result.gap !== '无数据' && typeof result.gap === 'number') {
+    if (actualGap < result.gap) {
+      warningEl.style.display = 'block';
+      warningEl.innerHTML = '<div class="warning">⚠️ 实际间隙 ' + actualGap + 'mm < 推荐值 ' + result.gap + 'mm，运行时可能因热膨胀导致端面顶死！</div>';
+    } else {
+      warningEl.style.display = 'block';
+      warningEl.innerHTML = '<div style="color:var(--success);font-size:0.82rem;margin-top:4px;">✅ 实际间隙 ' + actualGap + 'mm ≥ 推荐值 ' + result.gap + 'mm，符合标准</div>';
+    }
+  } else {
+    warningEl.style.display = 'none';
+  }
+}
+
+// ===== 三点法计算引擎 =====
+
+/** 保留两位小数 */
+function round2(n) { return Math.round(n * 100) / 100; }
+
+/*
+ * 测试用例（手工验算用）：
+ * rUp=0, rDown=10, rLeft=0, rRight=0,
+ * aUp=0, aDown=20, aLeft=0, aRight=0,
+ * diameter=250, l1=300, l2=400, flipDirection=false
+ *
+ * 预期：
+ * 前脚垫片 = (5 + 10*300/250) / 100 = 0.17 mm
+ * 后脚垫片 = (5 + 10*700/250) / 100 = 0.33 mm
+ */
+
+/**
+ * 三点法电机校正计算
+ * @param {Object} input
+ * @returns {{ frontShim: number, rearShim: number, frontHori: number, rearHori: number, steps: string }}
+ */
+function calcAlignment(input) {
+  var rUp = input.rUp, rDown = input.rDown, rLeft = input.rLeft, rRight = input.rRight;
+  var aUp = input.aUp, aDown = input.aDown, aLeft = input.aLeft, aRight = input.aRight;
+  var diameter = input.diameter, l1 = input.l1, l2 = input.l2;
+  var sign = input.flipDirection ? -1 : 1;
+
+  // 第1步：偏差计算（单位：丝）
+  var radialVert = sign * (rDown - rUp) / 2;    // 正值=电机偏高
+  var radialHori = sign * (rRight - rLeft) / 2; // 正值=电机偏右
+  var axialVert  = sign * (aDown - aUp) / 2;    // 正值=下张口
+  var axialHori  = sign * (aRight - aLeft) / 2; // 正值=右张口
+
+  // 第2步：垫片量（丝 → mm 除以 100）
+  var frontShim = (radialVert + (axialVert * l1 / diameter)) / 100;
+  var rearShim  = (radialVert + (axialVert * (l1 + l2) / diameter)) / 100;
+
+  // 第3步：水平调整量（丝 → mm）
+  var frontHori = (radialHori + (axialHori * l1 / diameter)) / 100;
+  var rearHori  = (radialHori + (axialHori * (l1 + l2) / diameter)) / 100;
+
+  // 辅助文本
+  function vertLabel(v) { return v > 0 ? '(电机偏高)' : v < 0 ? '(电机偏低)' : '(无偏差)'; }
+  function horiLabel(v) { return v > 0 ? '(电机偏右)' : v < 0 ? '(电机偏左)' : '(无偏差)'; }
+  function mouthLabel(v) { return v > 0 ? '(下张口)' : v < 0 ? '(上张口)' : '(无张口)'; }
+  function mouthHLabel(v) { return v > 0 ? '(右张口)' : v < 0 ? '(左张口)' : '(无张口)'; }
+
+  var steps = [
+    '第1步：偏差计算',
+    '  径向垂直偏差 = (R↓ - R↑) / 2 = (' + rDown + ' - ' + rUp + ') / 2 = ' + radialVert.toFixed(2) + ' 丝 ' + vertLabel(radialVert),
+    '  径向水平偏差 = (R→ - R←) / 2 = (' + rRight + ' - ' + rLeft + ') / 2 = ' + radialHori.toFixed(2) + ' 丝 ' + horiLabel(radialHori),
+    '  轴向垂直张口 = (A↓ - A↑) / 2 = (' + aDown + ' - ' + aUp + ') / 2 = ' + axialVert.toFixed(2) + ' 丝 ' + mouthLabel(axialVert),
+    '  轴向水平张口 = (A→ - A←) / 2 = (' + aRight + ' - ' + aLeft + ') / 2 = ' + axialHori.toFixed(2) + ' 丝 ' + mouthHLabel(axialHori),
+    '',
+    '第2步：垫片量（相似三角形放大，丝→mm ÷100）',
+    '  前脚垫片 = [' + radialVert.toFixed(2) + ' + (' + axialVert.toFixed(2) + ' × ' + l1 + ' / ' + diameter + ')] / 100 = ' + frontShim.toFixed(2) + ' mm',
+    '  → ' + (frontShim > 0 ? '前脚加垫片' : frontShim < 0 ? '前脚减垫片' : '前脚无需调整'),
+    '  后脚垫片 = [' + radialVert.toFixed(2) + ' + (' + axialVert.toFixed(2) + ' × ' + (l1 + l2) + ' / ' + diameter + ')] / 100 = ' + rearShim.toFixed(2) + ' mm',
+    '  → ' + (rearShim > 0 ? '后脚加垫片' : rearShim < 0 ? '后脚减垫片' : '后脚无需调整'),
+    '',
+    '第3步：水平调整量',
+    '  前脚水平 = [' + radialHori.toFixed(2) + ' + (' + axialHori.toFixed(2) + ' × ' + l1 + ' / ' + diameter + ')] / 100 = ' + frontHori.toFixed(2) + ' mm ' + (frontHori > 0 ? '(向右移)' : frontHori < 0 ? '(向左移)' : '(无需调整)'),
+    '  后脚水平 = [' + radialHori.toFixed(2) + ' + (' + axialHori.toFixed(2) + ' × ' + (l1 + l2) + ' / ' + diameter + ')] / 100 = ' + rearHori.toFixed(2) + ' mm ' + (rearHori > 0 ? '(向右移)' : rearHori < 0 ? '(向左移)' : '(无需调整)'),
+    '',
+    '──────────────────────────────',
+    '方向约定：' + (input.flipDirection ? '已翻转' : '标准方向') + '（R↓>R↑=电机偏高, A↓>A↑=下张口）'
+  ].join('\n');
+
+  return {
+    frontShim: round2(frontShim),
+    rearShim: round2(rearShim),
+    frontHori: round2(frontHori),
+    rearHori: round2(rearHori),
+    steps: steps
+  };
+}
+
+// ===== 结果渲染 =====
+
+/** 读取表单数据、计算、渲染结果 */
+function updateResults() {
+  var rUp    = parseFloat(document.getElementById('r-up').value) || 0;
+  var rDown  = parseFloat(document.getElementById('r-down').value) || 0;
+  var rLeft  = parseFloat(document.getElementById('r-left').value) || 0;
+  var rRight = parseFloat(document.getElementById('r-right').value) || 0;
+  var aUp    = parseFloat(document.getElementById('a-up').value) || 0;
+  var aDown  = parseFloat(document.getElementById('a-down').value) || 0;
+  var aLeft  = parseFloat(document.getElementById('a-left').value) || 0;
+  var aRight = parseFloat(document.getElementById('a-right').value) || 0;
+  var diameter = parseFloat(document.getElementById('diameter').value);
+  var l1 = parseFloat(document.getElementById('l1').value);
+  var l2 = parseFloat(document.getElementById('l2').value);
+  var flipDirection = !document.getElementById('directionToggle').checked;
+
+  var panel = document.getElementById('results-panel');
+  var exportBtn = document.getElementById('btn-export');
+
+  // 必须参数校验
+  if (!diameter || !l1 || !l2 || diameter <= 0 || l1 <= 0 || l2 <= 0) {
+    panel.style.display = 'none';
+    exportBtn.style.display = 'none';
+    return;
+  }
+
+  var result = calcAlignment({
+    rUp: rUp, rDown: rDown, rLeft: rLeft, rRight: rRight,
+    aUp: aUp, aDown: aDown, aLeft: aLeft, aRight: aRight,
+    diameter: diameter, l1: l1, l2: l2,
+    flipDirection: flipDirection
+  });
+
+  panel.style.display = 'block';
+  exportBtn.style.display = 'block';
+
+  // 前脚垫片
+  var fShimEl = document.getElementById('result-front-shim');
+  fShimEl.textContent = formatShim(result.frontShim);
+  fShimEl.className = 'result-value ' + shimClass(result.frontShim);
+
+  // 后脚垫片
+  var rShimEl = document.getElementById('result-rear-shim');
+  rShimEl.textContent = formatShim(result.rearShim);
+  rShimEl.className = 'result-value ' + shimClass(result.rearShim);
+
+  // 前脚水平
+  document.getElementById('result-front-hori').textContent = formatHori(result.frontHori);
+  document.getElementById('result-front-hori').className = 'result-value ' + (result.frontHori !== 0 ? 'add' : 'ok');
+
+  // 后脚水平
+  document.getElementById('result-rear-hori').textContent = formatHori(result.rearHori);
+  document.getElementById('result-rear-hori').className = 'result-value ' + (result.rearHori !== 0 ? 'add' : 'ok');
+
+  // 计算过程
+  document.getElementById('steps-content').textContent = result.steps;
+
+  // 存储结果供导出使用
+  window._lastResult = result;
+}
+
+/** 格式化垫片量 */
+function formatShim(val) {
+  if (val === 0) return '0.00 mm（无需调整）';
+  if (val > 0) return '+' + val.toFixed(2) + ' mm（加垫片）';
+  return val.toFixed(2) + ' mm（减垫片）';
+}
+
+/** 垫片样式类 */
+function shimClass(val) {
+  if (val > 0) return 'add';
+  if (val < 0) return 'remove';
+  return 'ok';
+}
+
+/** 格式化水平调整 */
+function formatHori(val) {
+  if (val === 0) return '0.00 mm（无需调整）';
+  if (val > 0) return '+' + val.toFixed(2) + ' mm（向右移）';
+  return val.toFixed(2) + ' mm（向左移）';
+}
+
+// ===== 实时计算事件绑定 =====
+var calcInputs = [
+  'r-up', 'r-down', 'r-left', 'r-right',
+  'a-up', 'a-down', 'a-left', 'a-right',
+  'diameter', 'l1', 'l2'
+];
+calcInputs.forEach(function(id) {
+  document.getElementById(id).addEventListener('input', function() {
+    updateGapHint();
+    updateResults();
+  });
+});
+
+// 方向切换
+document.getElementById('directionToggle').addEventListener('change', function() {
+  var label = document.getElementById('directionLabel');
+  label.textContent = this.checked ? '标准方向' : '翻转方向';
+  updateResults();
+});
+
+// ===== Excel 导出（HTML 表格伪装 .xls，零依赖） =====
+function exportToExcel() {
+  var result = window._lastResult;
+  if (!result) return;
+
+  var typeSelect = document.getElementById('coupling-type');
+  var typeName = typeSelect.options[typeSelect.selectedIndex].text;
+  var diameter = document.getElementById('diameter').value;
+  var l1 = document.getElementById('l1').value;
+  var l2 = document.getElementById('l2').value;
+  var actualGap = document.getElementById('actual-gap').value || '未填写';
+
+  var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="UTF-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>电机校正结果</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body>';
+  html += '<h2>电机校正计算结果</h2>';
+  html += '<table border="1">';
+  html += '<tr><td colspan="2"><b>输入参数</b></td></tr>';
+  html += '<tr><td>联轴器类型</td><td>' + typeName + '</td></tr>';
+  html += '<tr><td>联轴器直径 D</td><td>' + diameter + ' mm</td></tr>';
+  html += '<tr><td>表到前脚距离 L₁</td><td>' + l1 + ' mm</td></tr>';
+  html += '<tr><td>前后脚距离 L₂</td><td>' + l2 + ' mm</td></tr>';
+  html += '<tr><td>实际端面间隙</td><td>' + actualGap + ' mm</td></tr>';
+  html += '<tr><td colspan="2"></td></tr>';
+  html += '<tr><td colspan="2"><b>计算结果</b></td></tr>';
+  html += '<tr><td>前脚垫片</td><td>' + formatShim(result.frontShim) + '</td></tr>';
+  html += '<tr><td>后脚垫片</td><td>' + formatShim(result.rearShim) + '</td></tr>';
+  html += '<tr><td>前脚水平移动</td><td>' + formatHori(result.frontHori) + '</td></tr>';
+  html += '<tr><td>后脚水平移动</td><td>' + formatHori(result.rearHori) + '</td></tr>';
+  html += '</table></body></html>';
+
+  var blob = new Blob([html], { type: 'application/vnd.ms-excel;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = '电机校正结果_' + new Date().toISOString().slice(0,10) + '.xls';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById('btn-export').addEventListener('click', exportToExcel);
+
+// ===== 间隙查询标签页 =====
+
+/** 渲染完整标准表 */
+function renderGapTables() {
+  var container = document.getElementById('gap-tables-container');
+  var html = '';
+  var keys = Object.keys(COUPLING_STANDARDS);
+  for (var k = 0; k < keys.length; k++) {
+    var std = COUPLING_STANDARDS[keys[k]];
+    html += '<h4 style="margin-top:12px;margin-bottom:6px;">' + std.name + '</h4>';
+    html += '<table class="gap-table"><tr><th>外径范围 (mm)</th><th>端面间隙 (mm)</th></tr>';
+    for (var i = 0; i < std.ranges.length; i++) {
+      var r = std.ranges[i];
+      var rangeText = r.min === 0 ? '≤ ' + r.max :
+                      r.max === 9999 ? '> ' + r.min :
+                      r.min + ' ～ ' + r.max;
+      html += '<tr><td>' + rangeText + '</td><td>' + r.gap + '</td></tr>';
+    }
+    html += '</table>';
+  }
+  container.innerHTML = html;
+}
+
+/** 间隙查询 */
+function doGapQuery() {
+  var type = document.getElementById('gap-query-type').value;
+  var diameter = parseFloat(document.getElementById('gap-query-diameter').value);
+  var resultEl = document.getElementById('gap-query-result');
+
+  if (!diameter || diameter <= 0) {
+    resultEl.style.display = 'none';
+    return;
+  }
+
+  var result = queryGap(type, diameter);
+  var typeName = COUPLING_STANDARDS[type].name;
+
+  resultEl.style.display = 'block';
+
+  if (result.gap === '无数据') {
+    resultEl.innerHTML = '⚠️ <b>' + typeName + '</b> 外径 ' + diameter + 'mm 超出标准范围，请核实联轴器类型';
+    resultEl.style.color = 'var(--danger)';
+  } else {
+    resultEl.innerHTML = '✅ <b>' + typeName + '</b> 外径 ' + diameter + 'mm（' + result.range + '）→ 推荐端面间隙 ≥ <b style="font-size:1.2rem;">' + result.gap + 'mm</b>';
+    resultEl.style.color = 'var(--success)';
+  }
+
+  // 高亮标准表中的匹配行
+  highlightGapTableRow(type, diameter);
+}
+
+/** 高亮标准表中匹配的行 */
+function highlightGapTableRow(type, diameter) {
+  // 清除所有高亮
+  var allHls = document.querySelectorAll('#gap-tables-container .highlight');
+  for (var i = 0; i < allHls.length; i++) {
+    allHls[i].classList.remove('highlight');
+  }
+
+  var standard = COUPLING_STANDARDS[type];
+  if (!standard) return;
+  var tables = document.querySelectorAll('#gap-tables-container .gap-table');
+  var keys = Object.keys(COUPLING_STANDARDS);
+  var tableIdx = -1;
+  for (var k = 0; k < keys.length; k++) {
+    if (keys[k] === type) { tableIdx = k; break; }
+  }
+  if (tableIdx < 0 || tableIdx >= tables.length) return;
+
+  var rows = tables[tableIdx].querySelectorAll('tr');
+  for (var j = 1; j < rows.length; j++) {
+    var range = standard.ranges[j - 1];
+    if (range && diameter >= range.min && diameter <= range.max) {
+      var tds = rows[j].querySelectorAll('td');
+      for (var t = 0; t < tds.length; t++) {
+        tds[t].classList.add('highlight');
+      }
+      break;
+    }
+  }
+}
+
+// 绑定间隙查询事件
+document.getElementById('gap-query-diameter').addEventListener('input', doGapQuery);
+document.getElementById('gap-query-type').addEventListener('change', doGapQuery);
+
+// 间隙提示联动
+document.getElementById('actual-gap').addEventListener('input', updateGapHint);
+
+// 初始渲染标准表
+renderGapTables();
+</script>
+</body>
+</html>
