@@ -1,0 +1,462 @@
+{
+  "_help": {
+    "usage": "在 daily JSON 中用 {\"tpl\": \"模板ID\", \"p\": {...}, \"n\": \"①\", \"s\": \"4分\"} 引用模板",
+    "override": "p 中的值会替换模板中的 {key} 占位符。也可以额外传 a/tr/opts/sub 来覆盖模板默认值",
+    "calc_gen": "CALC-* 系列是计算题生成器，只需要传范围参数，build_paper.py 自动生成题目和答案"
+  },
+
+  "============================= 一年级模板 =============================": "",
+
+  "G1-F01": {
+    "desc": "数的组成：几个十和几个一合起来是多少",
+    "grade": 1, "unit": "三-100以内数与加减法", "tp": "fill",
+    "q": "{a}个十和{b}个一合起来是 __ ，读作 __ 。",
+    "a": "{a}{b}，{chinese}",
+    "tr": "数位混淆：十位是{a}表示{a}0，个位是{b}表示{b}，合起来{a}{b}不是{b}{a}"
+  },
+  "G1-F02": {
+    "desc": "反序数组陷阱：几个一和几个十组成的数",
+    "grade": 1, "unit": "三-100以内数与加减法", "tp": "fill",
+    "q": "{a}个一和{b}个十组成的数是 __ 。",
+    "a": "{b}{a}",
+    "tr": "经典陷阱：'{a}个一和{b}个十'→{b}{a}，不是{a}{b}！十位和个位写反是一年级最高频错误"
+  },
+  "G1-F03": {
+    "desc": "比大小填符号（两题版）",
+    "grade": 1, "unit": "三-100以内数与加减法", "tp": "fill",
+    "q": "在 __ 里填上\">\"\"<\"或\"=\"。<br>{e1} __ {c1} &nbsp;&nbsp; {e2} __ {c2}",
+    "a": "{s1}，{s2}",
+    "tr": "{trap_text}"
+  },
+  "G1-F04": {
+    "desc": "比大小填符号（四题全等反直觉版）",
+    "grade": 1, "unit": "三-100以内数与加减法", "tp": "fill",
+    "q": "在 __ 里填上\">\"\"<\"或\"=\"。<br>{e1} __ {c1} &nbsp;&nbsp; {e2} __ {c2} &nbsp;&nbsp; {e3} __ {c3} &nbsp;&nbsp; {e4} __ {c4}",
+    "a": "＝，＝，＝，＝（四题全相等！）",
+    "tr": "反直觉陷阱：四道全部填\"＝\"。{e1}={c1}, {e2}={c2}, {e3}={c3}, {e4}={c4}。算到最后一题容易怀疑自己而改错"
+  },
+  "G1-F05": {
+    "desc": "比X多/少Y的数是多少",
+    "grade": 1, "unit": "四-两位数加减", "tp": "fill",
+    "q": "比{a}多{b}的数是 __ ；比{c}少{d}的数是 __ 。",
+    "a": "{a_plus_b}，{c_minus_d}",
+    "tr": "{trap_text}"
+  },
+  "G1-F06": {
+    "desc": "找规律填数（等差数列+5/+7/+9或-9）",
+    "grade": 1, "unit": "五-探索乐园", "tp": "fill",
+    "q": "找规律填数：<br>（1）{s1}，{s2}，{s3}，{s4}，__ ，__ <br>（2）{t1}，{t2}，{t3}，__ ，__",
+    "a": "{ans1}，{ans2}；{ans3}，{ans4}",
+    "tr": "{trap_text}"
+  },
+  "G1-F07": {
+    "desc": "找规律填数（递减序列）",
+    "grade": 1, "unit": "五-探索乐园", "tp": "fill",
+    "q": "找规律填数：{s1}，{s2}，{s3}，{s4}，__ ，__",
+    "a": "{ans1}，{ans2}",
+    "tr": "{trap_text}"
+  },
+  "G1-F08": {
+    "desc": "人民币换算（元角分）",
+    "grade": 1, "unit": "三-100以内数与加减法", "tp": "fill",
+    "q": "{q_text}",
+    "a": "{answer}",
+    "tr": "{trap_text}"
+  },
+  "G1-F09": {
+    "desc": "图形计数（三角形/正方形/圆形统计）",
+    "grade": 1, "unit": "二-分类", "tp": "shapes",
+    "q": "数一数，填一填。",
+    "html": "{html_content}",
+    "a": "{answer}",
+    "tr": "按顺序一个一个数，不要跳。同一种形状可能有不同颜色，但形状分类只看形状"
+  },
+  "G1-F10": {
+    "desc": "用数字卡片组两位数（含0陷阱）",
+    "grade": 1, "unit": "三-100以内数与加减法", "tp": "fill",
+    "q": "用 {hl:{a}}、{hl:{b}}、{hl:{c}} 三张数字卡片可以组成 __ 个不同的两位数，其中最大的是 __ ，最小的是 __ 。",
+    "a": "{count}，{max_num}，{min_num}",
+    "tr": "0不能做十位，所以实际可组{count}个（非0开头）；学生容易漏掉或多数"
+  },
+
+  "G1-T01": {
+    "desc": "判断：退位减法计算是否正确",
+    "grade": 1, "unit": "四-两位数加减", "tp": "tf",
+    "q": "{expression}，这个结果对吗？",
+    "a": "{answer}",
+    "tr": "{trap_text}"
+  },
+  "G1-T02": {
+    "desc": "判断：图形概念（三角形拼正方形等）",
+    "grade": 1, "unit": "二-分类", "tp": "tf",
+    "q": "{statement}",
+    "a": "{answer}",
+    "tr": "{trap_text}"
+  },
+  "G1-T03": {
+    "desc": "判断：+整十数 vs +一位数对十位的影响",
+    "grade": 1, "unit": "三-100以内数与加减法", "tp": "tf",
+    "q": "{a}+{b}和{a}+{c}相比，{a}+{c}的十位也会变。",
+    "a": "×（{a}+{b}={sum1}十位变了✓，{a}+{c}={sum2}十位没变✗）。+整十数改变十位，+一位数只改变个位",
+    "tr": "超级易错：只看\"{a}+...\"就以为差不多，但+{b}和+{c}对十位的影响完全不同"
+  },
+  "G1-T04": {
+    "desc": "判断：分类标准多样性",
+    "grade": 1, "unit": "二-分类", "tp": "tf",
+    "q": "给同一组物品分类，可以按多种标准来分。",
+    "a": "√。同一组物品可按多种标准（颜色、大小、形状、品种）分类，分类标准不同结果也不同"
+  },
+  "G1-T05": {
+    "desc": "判断：自定义陈述",
+    "grade": 1, "unit": "*", "tp": "tf",
+    "q": "{statement}",
+    "a": "{answer}",
+    "tr": "{trap_text}"
+  },
+
+  "G1-C01": {
+    "desc": "选择：四个算式比大小",
+    "grade": 1, "unit": "四-两位数加减", "tp": "choice",
+    "q": "下面算式中，得数{extreme}的是（　）。",
+    "opts": ["A. {e1}", "B. {e2}", "C. {e3}", "D. {e4}"],
+    "a": "{answer_letter}（{explanation}）",
+    "tr": "一眼觉得某个大/小就选→错了！必须算完所有选项再比较"
+  },
+  "G1-C02": {
+    "desc": "选择：两人一共（两步运算陷阱）",
+    "grade": 1, "unit": "四-两位数加减", "tp": "choice",
+    "q": "{person1}有 {r:{n1}} {item}，{person2}比{person1}多 {b:{n2}} {unit}。两人一共有多少？正确算式是（　）。",
+    "opts": ["A. {n1}+{n2}={sum1}", "B. {n1}+{n2}={sum1}，{sum1}+{n1}={total}", "C. {n1}-{n2}={diff}", "D. {n1}+{n1}={double}"],
+    "a": "B。两步：先求{person2}的{n1}+{n2}={sum1}，再求总数{sum1}+{n1}={total}",
+    "tr": "最高频错误：只算{n1}+{n2}={sum1}就选A。题目问的是\"两人一共\"不是\"{person2}有多少\"！"
+  },
+  "G1-C03": {
+    "desc": "选择：两班合坐（进位加法判断够不够）",
+    "grade": 1, "unit": "四-两位数加减", "tp": "choice",
+    "q": "一（1）班有 {b:{n1}} 人，一（2）班有 {r:{n2}} 人。{venue}有 {g:{cap}} 个座位，（　）。",
+    "opts": ["A. 刚好够坐", "B. 不够坐", "C. 够坐，还有空位"],
+    "a": "{answer_letter}（{explanation}）{n1}+{n2}={total}人 vs {cap}个座位",
+    "tr": "进位陷阱：{digit_sum}→{carry_detail}。忘了进位就全错了"
+  },
+  "G1-C04": {
+    "desc": "选择：说法正确的是（概念辨析）",
+    "grade": 1, "unit": "*", "tp": "choice",
+    "q": "下面说法正确的是（　）。",
+    "opts": ["{opt_a}", "{opt_b}", "{opt_c}", "{opt_d}"],
+    "a": "{answer_letter}（{explanation}）",
+    "tr": "{trap_text}"
+  },
+  "G1-C05": {
+    "desc": "选择：够不够钱（总价vs预算）",
+    "grade": 1, "unit": "三-100以内数与加减法", "tp": "choice",
+    "q": "{person}有 {y:{budget}} 元，想买{items}。他（　）买。",
+    "opts": ["{opt_a}", "{opt_b}", "{opt_c}", "{opt_d}"],
+    "a": "{answer_letter}（{explanation}）",
+    "tr": "{trap_text}"
+  },
+
+  "G1-W01": {
+    "desc": "解决问题：求剩余（一步减法）",
+    "grade": 1, "unit": "四-两位数加减", "tp": "word",
+    "q": "{emoji} {scenario}有 {b:{total}} {unit}，{action}了 {r:{used}} {unit}。还剩多少{unit}？",
+    "a": "{total}-{used}={remaining}（{unit}）答：还剩{remaining}{unit}。",
+    "tr": "{total}-{used}：{calc_detail}"
+  },
+  "G1-W02": {
+    "desc": "解决问题：比多+求总数（两步运算连环陷阱）",
+    "grade": 1, "unit": "四-两位数加减", "tp": "word",
+    "q": "{emoji} {person1}{action1}了 {b:{n1}} {unit}，{person2}比{person1}多{action1}了 {r:{n2}} {unit}。",
+    "sub": [
+      {"q": "（1）{person2}{action1}了多少{unit}？□○□＝□（{unit}）答：____{unit}。"},
+      {"q": "（2）两人一共{action1}了多少{unit}？□○□＝□（{unit}）答：____{unit}。"}
+    ],
+    "a": "（1）{n1}+{n2}={p2_total}（{unit}）（2）{n1}+{p2_total}={grand_total}（{unit}）",
+    "tr": "连环陷阱：第二步用第一步的答案。第一步算错→第二步跟着错。\"比…多\"用加法"
+  },
+  "G1-W03": {
+    "desc": "解决问题：总价vs预算（钱不够陷阱）",
+    "grade": 1, "unit": "三-100以内数与加减法", "tp": "word",
+    "q": "{emoji} {scenario}。{person}有 {y:{budget}} 元，想买{items}。钱够吗？",
+    "a": "{calc_process}。{conclusion}",
+    "tr": "陷阱！先算总价再与{budget}比较，{trap_detail}"
+  },
+  "G1-W04": {
+    "desc": "解决问题：先求总数再减（两步运算顺序陷阱）",
+    "grade": 1, "unit": "四-两位数加减", "tp": "word",
+    "q": "{emoji} {scenario}{item1} {r:{n1}} {unit1}和 {y:{n2}} {unit2}。{action}了 {g:{n3}} {unit1}后，还剩多少？",
+    "sub": [
+      {"q": "第一步：□○□＝□（{unit1}）第二步：□○□＝□（{unit1}）答：还剩____{unit1}。"}
+    ],
+    "a": "第一步 {n1}+{n2}={total}（总数）第二步 {total}-{n3}={remaining}（剩余）答：还剩{remaining}{unit1}。",
+    "tr": "不能直接{n1}-{n3}或{n2}-{n3}！先求总数，再减去{action}的"
+  },
+  "G1-W05": {
+    "desc": "解决问题：逆推还原（飞走/吃掉后求原来）",
+    "grade": 1, "unit": "三-100以内数与加减法", "tp": "word",
+    "q": "{emoji} {scenario}，{action}了 {r:{lost}} {unit}，还剩 {b:{remain}} {unit}。原来有多少{unit}？",
+    "a": "{remain}+{lost}={total}（{unit}）答：原来有{total}{unit}。",
+    "tr": "逆向思维陷阱：{action}了{lost}剩{remain}→求原来＝剩下的＋{action}的。不能看到\"{action}\"就用减法！"
+  },
+
+  "G1-B01": {
+    "desc": "附加题：和差问题 ☆+△=X，☆-△=Y",
+    "grade": 1, "unit": "五-探索乐园", "tp": "bonus",
+    "q": "🔍 ☆和△各代表什么数字？☆＋△＝{sum}　☆－△＝{diff}　☆＝（__）△＝（__）",
+    "a": "☆＝{star}，△＝{tri}（{star}+{tri}={sum}，{star}-{tri}={diff}）",
+    "tr": "两式相加：2☆＝{sum}+{diff}={double_star}→☆＝{star}；代入：{star}+△＝{sum}→△＝{tri}"
+  },
+  "G1-B02": {
+    "desc": "附加题：填加减号使等式成立",
+    "grade": 1, "unit": "四-两位数加减", "tp": "bonus",
+    "q": "在 ○ 里填上\"+\"或\"-\"，使等式成立。<br>{a} ○ {b} ○ {c} ＝ {target}",
+    "a": "{answer}",
+    "tr": "尝试检验法：{hint}"
+  },
+  "G1-B03": {
+    "desc": "附加题：竖式谜题",
+    "grade": 1, "unit": "四-两位数加减", "tp": "bonus",
+    "q": "在□里填上合适的数字。{puzzle}",
+    "a": "{answer}",
+    "tr": "从个位入手逆推：{hint}"
+  },
+
+  "============================= 三年级模板 =============================": "",
+
+  "G3-F01": {
+    "desc": "年月日填空（季度/天数/记时法）",
+    "grade": 3, "unit": "年月日", "tp": "fill",
+    "q": "{q_text}",
+    "a": "{answer}",
+    "tr": "{trap_text}"
+  },
+  "G3-F02": {
+    "desc": "单位换算（千米/米/分米/厘米/毫米）",
+    "grade": 3, "unit": "四-测量", "tp": "fill",
+    "q": "{q_text}",
+    "a": "{answer}",
+    "tr": "{trap_text}"
+  },
+  "G3-F03": {
+    "desc": "小数与人民币换算",
+    "grade": 3, "unit": "六-生活中的小数", "tp": "fill",
+    "q": "{q_text}",
+    "a": "{answer}",
+    "tr": "{trap_text}"
+  },
+  "G3-F04": {
+    "desc": "有余数除法（余数<除数，求被除数）",
+    "grade": 3, "unit": "一-问题与运算", "tp": "fill",
+    "q": "□÷{divisor}={quotient}…△，△最大是 __ ，这时□是 __ 。",
+    "a": "{max_remainder}，{dividend}",
+    "tr": "余数<除数→△最大={divisor_minus_1}；被除数={quotient}×{divisor}+{max_remainder}={dividend}"
+  },
+  "G3-F05": {
+    "desc": "长方形/正方形周长面积",
+    "grade": 3, "unit": "四-测量", "tp": "fill",
+    "q": "{q_text}",
+    "a": "{answer}",
+    "tr": "{trap_text}"
+  },
+  "G3-F06": {
+    "desc": "乘法错题（看错因数求正确积）",
+    "grade": 3, "unit": "三-多位数乘法", "tp": "fill",
+    "q": "小马虎在计算乘法时，把乘数{correct_factor}看成了{wrong_factor}，结果积比原来多了{diff}。原来的积是 __ 。",
+    "a": "{correct_product}",
+    "tr": "({wrong_factor}-{correct_factor})×□={diff}→{factor_diff}×□={diff}→□={other_factor}；原积={correct_factor}×{other_factor}={correct_product}"
+  },
+  "G3-F07": {
+    "desc": "组数使积最大/最小",
+    "grade": 3, "unit": "三-多位数乘法", "tp": "fill",
+    "q": "用{a}、{b}、{c}、{d}组成一个两位数乘两位数的算式，使积最大：__ × __ = __。",
+    "a": "{ans1}×{ans2}={product}",
+    "tr": "积最大策略：大数做十位（{big1}和{big2}），且让两个数和尽可能大"
+  },
+  "G3-F08": {
+    "desc": "24时记时法转换",
+    "grade": 3, "unit": "年月日", "tp": "fill",
+    "q": "用24时记时法表示：上午{h1}:{m1}是 __ ，下午{h2}:{m2}是 __ ，晚上{h3}:{m3}是 __ 。",
+    "a": "{h1}:{m1}，{h2_24}:{m2}，{h3_24}:{m3}",
+    "tr": "上午不变；下午+12：{h2}+12={h2_24}；晚上+12：{h3}+12={h3_24}"
+  },
+
+  "G3-T01": {
+    "desc": "判断：闰年规则（整百年÷400陷阱）",
+    "grade": 3, "unit": "年月日", "tp": "tf",
+    "q": "凡是4的倍数的年份都是闰年。",
+    "a": "×（整百年需是400的倍数，如2100年是4的倍数但为平年）",
+    "tr": "整百年÷400——最经典的闰年陷阱"
+  },
+  "G3-T02": {
+    "desc": "判断：周长和面积数值相等≠意义相同",
+    "grade": 3, "unit": "四-测量", "tp": "tf",
+    "q": "边长4厘米的正方形，它的周长和面积相等。",
+    "a": "×（周长=16厘米，面积=16平方厘米，数值相等但单位不同，意义不同）",
+    "tr": "数值相同≠意义相同；周长和面积是不同的量，不能比较"
+  },
+  "G3-T03": {
+    "desc": "判断：因数末尾有0→积末尾有0",
+    "grade": 3, "unit": "三-多位数乘法", "tp": "tf",
+    "q": "一个因数末尾有0，积的末尾一定有0。",
+    "a": "√（因为因数中有10的因子，乘积末尾必然有0）"
+  },
+  "G3-T04": {
+    "desc": "判断：旋转不改变大小形状",
+    "grade": 3, "unit": "七-图形的运动", "tp": "tf",
+    "q": "旋转后的图形和原图形大小、形状都相同。",
+    "a": "√（旋转只改变位置和方向，大小形状不变）",
+    "tr": "旋转是全等变换：大小和形状都不变"
+  },
+  "G3-T05": {
+    "desc": "判断：小数与元角分换算",
+    "grade": 3, "unit": "六-生活中的小数", "tp": "tf",
+    "q": "{statement}",
+    "a": "{answer}",
+    "tr": "{trap_text}"
+  },
+  "G3-T06": {
+    "desc": "判断：轴对称图形概念",
+    "grade": 3, "unit": "七-图形的运动", "tp": "tf",
+    "q": "{statement}",
+    "a": "{answer}",
+    "tr": "{trap_text}"
+  },
+
+  "G3-C01": {
+    "desc": "选择：闰年判断（年份2月天数）",
+    "grade": 3, "unit": "年月日", "tp": "choice",
+    "q": "{year}年的2月有（　）天。",
+    "opts": ["A. 28", "B. 29", "C. 30", "D. 31"],
+    "a": "{answer}（{year}÷4={quotient}…{remainder}，{leap_or_not}）",
+    "tr": "非整百年÷4判闰；{trap_detail}"
+  },
+  "G3-C02": {
+    "desc": "选择：小数比大小",
+    "grade": 3, "unit": "六-生活中的小数", "tp": "choice",
+    "q": "下面小数中，比{low}大比{high}小的是（　）。",
+    "opts": ["A. {o1}", "B. {o2}", "C. {o3}", "D. {o4}"],
+    "a": "{answer}（{low}<{correct}<{high}；{explanation}）",
+    "tr": "小数比较：先看整数部分→{correct}的整数部分是{int_part}满足条件"
+  },
+  "G3-C03": {
+    "desc": "选择：多步骤购物计算",
+    "grade": 3, "unit": "三-多位数乘法", "tp": "choice",
+    "q": "{scenario}。{question}（　）。",
+    "opts": ["A. {o1}", "B. {o2}", "C. {o3}", "D. {o4}"],
+    "a": "{answer}（{explanation}）",
+    "tr": "{trap_text}"
+  },
+  "G3-C04": {
+    "desc": "选择：图形运动（平移/旋转判断）",
+    "grade": 3, "unit": "七-图形的运动", "tp": "choice",
+    "q": "{scenario}，这种运动是（　）。",
+    "opts": ["A. 平移", "B. 旋转", "C. 既不是平移也不是旋转", "D. 平移和旋转都有"],
+    "a": "{answer}（{explanation}）",
+    "tr": "{trap_text}"
+  },
+  "G3-C05": {
+    "desc": "选择：乘法不等式（□最大填几）",
+    "grade": 3, "unit": "三-多位数乘法", "tp": "choice",
+    "q": "{a}×□<{limit}，□里最大能填（　）。",
+    "opts": ["A. {o1}", "B. {o2}", "C. {o3}", "D. {o4}"],
+    "a": "{answer}（{a}×{ans_val}={product}<{limit}；{a}×{ans_val_plus_1}={over_product}>{limit}）",
+    "tr": "逐个验证：{a}×{ans_val}={product}<{limit}<{a}×{ans_val_plus_1}={over_product}"
+  },
+  "G3-C06": {
+    "desc": "选择：逻辑推理（人物比较）",
+    "grade": 3, "unit": "八-探索乐园", "tp": "choice",
+    "q": "{scenario}。最高/最...的是（　）。",
+    "opts": ["A. {o1}", "B. {o2}", "C. {o3}", "D. 无法确定"],
+    "a": "{answer}（{explanation}）",
+    "tr": "逻辑推理：排除法，{hint}"
+  },
+
+  "G3-W01": {
+    "desc": "解决问题：两步购物（总价vs预算）",
+    "grade": 3, "unit": "三-多位数乘法", "tp": "word",
+    "q": "{emoji} {scenario}。{person}付了 {budget} 元买{qty1}{unit1}和{qty2}{unit2}，{question}？",
+    "a": "{calc_process}。{conclusion}",
+    "tr": "先算总价再与{budget}比较，{trap_detail}"
+  },
+  "G3-W02": {
+    "desc": "解决问题：长方形周长（跑圈问题）",
+    "grade": 3, "unit": "四-测量", "tp": "word",
+    "q": "{emoji} 一块{shape}{dim1}米、{dim2}米。{person}沿着{shape}跑了{laps}圈，一共跑了多少米？合多少千米？",
+    "a": "周长=({dim1}+{dim2})×2={perimeter}米；{laps}圈={perimeter}×{laps}={total}米；{total}米={km}千米。答：{total}米，合{km}千米。",
+    "tr": "跑圈求的是周长不是面积；答案单位换算（米→千米÷1000）"
+  },
+  "G3-W03": {
+    "desc": "解决问题：运输问题（有余数进一法）",
+    "grade": 3, "unit": "一-问题与运算", "tp": "word",
+    "q": "{emoji} {scenario}。{action}了{times}次后，剩下的还要{action}多少次？",
+    "a": "{calc_process}。答：还需{final_trips}次。",
+    "tr": "除法有余数时，余下的也需要{action}一次（进一法）"
+  },
+  "G3-W04": {
+    "desc": "解决问题：平均数问题",
+    "grade": 3, "unit": "五-数据收集和整理", "tp": "word",
+    "q": "{emoji} {scenario}。{question}？",
+    "a": "({data})÷{count}={avg}≈{rounded}。答：{answer_text}。",
+    "tr": "求平均数=总和÷数量；{trap_text}"
+  },
+
+  "G3-B01": {
+    "desc": "附加题：乘法竖式谜题",
+    "grade": 3, "unit": "三-多位数乘法", "tp": "bonus",
+    "q": "{b:【多位数乘法强化】}在□里填上合适的数字，使竖式成立。<br>{puzzle}",
+    "a": "{answer}",
+    "tr": "竖式谜题：从个位入手逆推，考察乘法竖式结构理解"
+  },
+  "G3-B02": {
+    "desc": "附加题：乘法巧算（25×4=100, 125×8=1000）",
+    "grade": 3, "unit": "三-多位数乘法", "tp": "bonus",
+    "q": "{b:【多位数乘法强化】}巧算。<br>{problems}",
+    "a": "{answer}",
+    "tr": "因数拆分：利用25×4=100，125×8=1000简化计算"
+  },
+  "G3-B03": {
+    "desc": "附加题：差量法解错题",
+    "grade": 3, "unit": "三-多位数乘法", "tp": "bonus",
+    "q": "{b:【多位数乘法强化】}{person}在做乘法题时，把乘数{correct}看成了{wrong}，结果比正确的积多了{diff}。正确的积是多少？",
+    "a": "{correct}×□=正确积，{wrong}×□=错误积；({wrong}-{correct})×□={diff}→{factor_diff}×□={diff}→□={other}；正确积={correct}×{other}={result}。答：正确的积是{result}。",
+    "tr": "差量法：({wrong}-{correct})={factor_diff}对应{diff}，所以另一个乘数={diff}÷{factor_diff}={other}"
+  },
+
+  "============================= 计算题生成器 =============================": "",
+
+  "CALC-G1-ORAL": {
+    "desc": "一年级口算生成器：自动生成16道口算题",
+    "grade": 1, "tp": "calc",
+    "params": {
+      "sub20_count": "20以内退位减法题数（建议4）",
+      "round_count": "整十数加减题数（建议4）",
+      "add_sub_2digit_count": "两位数±一位数/整十数题数（建议4）",
+      "carry_borrow_count": "进位加/退位减题数（建议4）"
+    }
+  },
+  "CALC-G1-VERT": {
+    "desc": "一年级竖式计算生成器：自动生成4道竖式题",
+    "grade": 1, "tp": "calc",
+    "params": {
+      "add_carry": "进位加法题数（建议2）",
+      "sub_borrow": "退位减法题数（建议2）"
+    }
+  },
+  "CALC-G3-ORAL": {
+    "desc": "三年级口算生成器：自动生成10道口算题",
+    "grade": 3, "tp": "calc",
+    "params": {
+      "multiply_count": "乘法口算题数（建议4）",
+      "divide_count": "除法口算题数（建议3）",
+      "decimal_count": "小数加减题数（建议3）"
+    }
+  },
+  "CALC-G3-VERT": {
+    "desc": "三年级竖式计算生成器：自动生成4道竖式题",
+    "grade": 3, "tp": "calc",
+    "params": {
+      "multiply_2digit": "两位数乘两位数的题数（建议2-3）",
+      "multiply_3digit": "三位数乘两位数的题数（建议1-2）",
+      "verify_count": "需要验算的题数（建议1-2）"
+    }
+  }
+}

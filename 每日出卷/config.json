@@ -1,0 +1,77 @@
+{
+  "name": "暑假数学练习",
+  "description": "一年级+三年级冀教版数学每日期末综合卷，暑假复习巩固",
+  "papers": [
+    {
+      "label": "一年级数学",
+      "filename": "一年级",
+      "subject": "数学",
+      "grade": "一年级",
+      "textbook": "冀教版（河北教育出版社）下册",
+      "type": "期末综合卷",
+      "totalScore": 100,
+      "timeMinutes": 60,
+      "units": [
+        {"name": "20以内的减法", "id": "一-20以内减法", "topics": "退位减法、玩扑克做数学"},
+        {"name": "分类（一）", "id": "二-分类", "topics": "按形状/颜色/用途分类、投沙包"},
+        {"name": "100以内的数与加减法", "id": "三-100以内数与加减法", "topics": "数的组成、两位数加减整十数、两位数加一位数、两位数减一位数"},
+        {"name": "两位数加减", "id": "四-两位数加减", "topics": "两位数加两位数、两位数减两位数、阳光课间活动"},
+        {"name": "探索乐园", "id": "五-探索乐园", "topics": "找规律、图形周期"}
+      ],
+      "structure": [
+        {"section": "填空", "score": 25, "count": "5-7题", "note": "覆盖各单元基础概念"},
+        {"section": "判断", "score": 10, "count": "5题", "note": "高频易错题，每题2个经典陷阱"},
+        {"section": "选择", "score": 10, "count": "5题", "note": "灵活应用题"},
+        {"section": "分类/操作", "score": 8, "count": "1题含子题", "note": "按形状/颜色/用途分类"},
+        {"section": "计算", "score": 25, "count": "口算16题+竖式4题", "note": "含进位加法和退位减法"},
+        {"section": "看图列式", "score": 8, "count": "2题", "note": "逆向思维题"},
+        {"section": "解决问题", "score": 14, "count": "4题", "note": "有陷阱，需仔细读题"},
+        {"section": "附加", "score": 0, "count": "按薄弱单元加量", "note": "不计分，薄弱单元专项练习"}
+      ]
+    },
+    {
+      "label": "三年级数学",
+      "filename": "三年级",
+      "subject": "数学",
+      "grade": "三年级",
+      "textbook": "冀教版（河北教育出版社）下册",
+      "type": "期末综合卷",
+      "totalScore": 100,
+      "timeMinutes": 90,
+      "units": [
+        {"name": "年、月、日的奥秘", "id": "年月日", "topics": "24时记时法、平年闰年、二十四节气"},
+        {"name": "问题与运算（二）", "id": "一-问题与运算", "topics": "两步运算、诗歌与数学"},
+        {"name": "观察物体", "id": "二-观察物体", "topics": "三视图"},
+        {"name": "多位数乘法", "id": "三-多位数乘法", "topics": "两位数乘两位数、三位数乘两位数"},
+        {"name": "测量（二）", "id": "四-测量", "topics": "分米和毫米、千米"},
+        {"name": "数据收集和整理", "id": "五-数据收集和整理", "topics": "统计表、阳光体育运动会"},
+        {"name": "生活中的小数", "id": "六-生活中的小数", "topics": "元角分与小数、小数加减"},
+        {"name": "图形的运动（一）", "id": "七-图形的运动", "topics": "轴对称、平移、旋转"},
+        {"name": "探索乐园", "id": "八-探索乐园", "topics": "逻辑推理"}
+      ],
+      "structure": [
+        {"section": "填空", "score": 24, "count": "7题", "note": "覆盖年月日、测量、小数、乘法"},
+        {"section": "判断", "score": 12, "count": "6题", "note": "全是高频易错题"},
+        {"section": "选择", "score": 12, "count": "6题", "note": "灵活应用"},
+        {"section": "计算", "score": 22, "count": "口算10题+竖式4题", "note": "含验算"},
+        {"section": "观察与操作", "score": 8, "count": "2-3题", "note": "三视图、对称轴、平移"},
+        {"section": "数据处理", "score": 8, "count": "1题含子题", "note": "统计表填写+分析"},
+        {"section": "解决问题", "score": 14, "count": "4题", "note": "每题都有坑，仔细审题"},
+        {"section": "附加", "score": 0, "count": "按薄弱单元加量", "note": "不计分，薄弱单元专项练习"}
+      ]
+    }
+  ],
+  "outputFormat": "DOCX",
+  "outputExtension": ".docx",
+  "numberingStyle": "circled",
+  "includeAnswers": true,
+  "traps": [
+    "整百年闰年判断（÷400）",
+    "小数比大小（统一单位）",
+    "进位加法忘记加进位1",
+    "退位减法忘记减1",
+    "数位意义混淆（十位vs个位）",
+    "人民币单位换算",
+    "轴对称vs非轴对称图形"
+  ]
+}
