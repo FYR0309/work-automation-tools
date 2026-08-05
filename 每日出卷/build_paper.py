@@ -110,58 +110,77 @@ def generate_oral_calc(grade, params):
 
     if grade == 1:
         problems = []
+        seen = set()
+
+        def add(expr, ans):
+            """同一份卷内去重：算式重复就丢掉，让调用方重摇"""
+            if expr in seen:
+                return False
+            seen.add(expr)
+            problems.append((expr, ans))
+            return True
 
         # 20以内退位减法
         sub20 = params.get('sub20_count', 4)
         for _ in range(sub20):
-            a = rng.randint(11, 18)
-            b = rng.randint(2, 9)
-            while a - b < 0 or a - b > 9:
+            for _try in range(200):
                 a = rng.randint(11, 18)
                 b = rng.randint(2, 9)
-            problems.append((f"{a} - {b}", a - b))
+                if a - b < 0 or a - b > 9:
+                    continue
+                if add(f"{a} - {b}", a - b):
+                    break
 
         # 整十数加减
         round_n = params.get('round_count', 4)
         for _ in range(round_n):
-            if rng.random() < 0.5:
-                a = rng.randint(2, 9) * 10
-                b = rng.randint(1, 5) * 10
-                problems.append((f"{a} + {b}", a + b))
-            else:
-                a = rng.randint(3, 9) * 10
-                b = rng.randint(1, 3) * 10
-                problems.append((f"{a} - {b}", a - b))
+            for _try in range(200):
+                if rng.random() < 0.5:
+                    a = rng.randint(2, 9) * 10
+                    b = rng.randint(1, 5) * 10
+                    if add(f"{a} + {b}", a + b):
+                        break
+                else:
+                    a = rng.randint(3, 9) * 10
+                    b = rng.randint(1, 3) * 10
+                    if add(f"{a} - {b}", a - b):
+                        break
 
         # 两位数 ± 一位数/整十数
         mix_n = params.get('add_sub_2digit_count', 4)
         for _ in range(mix_n):
-            if rng.random() < 0.5:
-                a = rng.randint(20, 60)
-                b = rng.randint(3, 9)
-                problems.append((f"{a} + {b}", a + b))
-            else:
-                a = rng.randint(30, 70)
-                b = rng.randint(2, 7)
-                problems.append((f"{a} - {b}", a - b))
+            for _try in range(200):
+                if rng.random() < 0.5:
+                    a = rng.randint(20, 60)
+                    b = rng.randint(3, 9)
+                    if add(f"{a} + {b}", a + b):
+                        break
+                else:
+                    a = rng.randint(30, 70)
+                    b = rng.randint(2, 7)
+                    if add(f"{a} - {b}", a - b):
+                        break
 
         # 进位加/退位减
         cb_n = params.get('carry_borrow_count', 4)
         for _ in range(cb_n):
-            if rng.random() < 0.5:
-                # 进位加法：个位之和 >= 10
-                a = rng.randint(25, 80)
-                b = rng.randint(3, 9)
-                while (a % 10) + b < 10:
+            for _try in range(200):
+                if rng.random() < 0.5:
+                    # 进位加法：个位之和 >= 10
                     a = rng.randint(25, 80)
-                problems.append((f"{a} + {b}", a + b))
-            else:
-                # 退位减法：个位不够减
-                a = rng.randint(30, 90)
-                b = rng.randint(3, 9)
-                while (a % 10) >= b:
+                    b = rng.randint(3, 9)
+                    if (a % 10) + b < 10:
+                        continue
+                    if add(f"{a} + {b}", a + b):
+                        break
+                else:
+                    # 退位减法：个位不够减
                     a = rng.randint(30, 90)
-                problems.append((f"{a} - {b}", a - b))
+                    b = rng.randint(3, 9)
+                    if (a % 10) >= b:
+                        continue
+                    if add(f"{a} - {b}", a - b):
+                        break
 
         # 构建 sub 数组（每行4题）
         lines = []
@@ -293,12 +312,12 @@ def generate_vert_calc(grade, params):
                 b = rng.randint(20, 50)
             needs_verify = (i < verify_n)
             prefix = "☆ " if needs_verify else ""
-            problems.append((f"{prefix}{a} × {b} = __", a * b, needs_verify))
+            problems.append((f"{prefix}{a} × {b} = __", a * b, needs_verify, a, b))
 
-        sub_list = [{"q": expr} for expr, ans, v in problems]
+        sub_list = [{"q": expr} for expr, ans, v, fa, fb in problems]
         answers = [f"（{i+1}）{expr.replace(' = __', '').replace('☆ ', '')} = {{r:{ans}}}"
-                    + (f"（验算：{ans}÷{b}={a}）" if v else "")
-                   for i, (expr, ans, v) in enumerate(problems)]
+                    + (f"（验算：{ans}÷{fb}={fa}）" if v else "")
+                   for i, (expr, ans, v, fa, fb) in enumerate(problems)]
 
         return {
             "tp": "calc",
