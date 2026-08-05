@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """
 出卷构建脚本 —— 将紧凑 JSON 题目数据渲染为真正的 .docx 文件。
 用法: python build_paper.py <json文件路径>
 输出: <json文件同目录>/<filename>_MMDD.docx
 """
 
-import json, sys, os, re, random, copy
+import json, sys, os, re, random, copy, io
+# Windows控制台编码修复
+if sys.platform == 'win32':
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+    sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8')
 from datetime import datetime
 from docx import Document
 from docx.shared import Pt, Cm, Inches, RGBColor, Emu
